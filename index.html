@@ -106,7 +106,7 @@ audio{width:100%;margin-top:6px}
 /* はじめの画面 */
 #start{position:fixed;inset:0;z-index:35;background:radial-gradient(ellipse at 50% 0,#2a2014,#0d0b09 70%);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #start.on{display:block}
-#start .sbox{max-width:980px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+#start .sbox{max-width:980px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px max(44px,calc(env(safe-area-inset-bottom) + 30px))}
 #start h1{margin:0;font:600 34px/1.1 "Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.12em;color:var(--gold);text-align:center}
 #start .ssub{text-align:center;color:var(--dim);font-size:13px;margin:6px 0 22px}
 #start h2{margin:0 0 6px;font:600 18px "Hiragino Mincho ProN","Yu Mincho",serif;color:var(--text);letter-spacing:.06em}
@@ -123,6 +123,8 @@ audio{width:100%;margin-top:6px}
 .sdet{display:flex;flex-direction:column;gap:4px;width:100%;margin-top:18px;padding:14px 16px;background:none;border:1px solid #4a3f2a;border-radius:12px;color:var(--text);text-align:left;cursor:pointer}
 .sdet b{font-size:16px;color:var(--gold);font-weight:600}.sdet span{font-size:12.5px;color:var(--dim)}
 .sdet:hover{border-color:var(--gold)}
+.scred{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));font-size:11px;letter-spacing:.04em;color:rgba(235,227,207,.32);pointer-events:none}
+.credit{margin-top:26px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-size:11px;letter-spacing:.04em;color:rgba(235,227,207,.38)}
 @media (max-width:640px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#start h1{font-size:28px}}
 /* 全画面パッド */
 #pad{position:fixed;inset:0;z-index:30;background:#0d0b09;display:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -174,7 +176,7 @@ audio{width:100%;margin-top:6px}
  <h2>パッドで演奏する太鼓を選ぶ</h2><div class="snote">選ぶとすぐ全画面のパッドで叩けます（バチ・強さもその太鼓に合わせます）</div>
  <div class="sgrid" id="sgrid"></div>
  <button class="sdet" id="sDetail"><b>詳細設定モード</b><span>3D表示・太鼓の寸法や材質・バチ・口唱歌・聴く場所・書き出しなどをすべて設定</span></button>
-</div></div>
+</div><div class="scred">2026 (C) hasega-design</div></div>
 <div id="pad"><canvas id="padc"></canvas>
  <div class="vbar" id="pvbar" title="強さ"><div class="cap" style="top:0">強</div><div class="tr"></div><div class="fw"><div class="fi"></div><div class="kn"></div><div class="lb2"></div></div><div class="cap" style="bottom:0">弱</div></div>
  <div id="padTop"><select class="psel" id="padDrum" title="太鼓のプリセット"></select><select class="psel" id="padRoom" title="場所のプリセット"></select><select class="psel" id="padDist" title="聴く位置（距離）"></select><span id="padMic"></span><span id="padInfo"></span><button class="btn sm" id="padComp" title="コンプレッサー（押すたびに オフ→弱→強）">コンプ</button><button class="btn sm" id="padKeys">キー表示</button><button class="btn sm" id="padSeq">口唱歌 ▶</button><button class="btn sm rec" id="padRec">● 録る</button><button class="btn sm" id="padX">閉じる</button></div>
@@ -1251,6 +1253,7 @@ function renderTab(){
   else if(d.t==='chk'){row.innerHTML=`<label class="chk"><input type="checkbox" ${S[d.k]?'checked':''}> ${d.l}</label>`;row.querySelector('input').onchange=e=>{S[d.k]=e.target.checked;changed(tab.ch,d.k);};}
   body.appendChild(row);
  }
+ {const c=document.createElement('div');c.className='credit';c.textContent='2026 (C) hasega-design';body.appendChild(c);}
  body.scrollTop=sc;
  if(curTab==='drum')drawModes();
  if(curTab==='kuchi'){const ta=document.getElementById('kText');if(ta)ta.oninput=()=>{S.kuchi=ta.value;const i=document.getElementById('kInfo');if(i)i.innerHTML=kuchiInfo();};}
